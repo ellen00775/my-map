@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Моя карта</title>
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=fcbe0acc-4336-4ecc-8d9e-c30cb557dbf8&lang=ru_RU" type="text/javascript"></script>
+  <style>
+    html, body, #map {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    ymaps.ready(function () {
+      var myMap = new ymaps.Map('map', {
+        center: [55.76, 37.64], // центр карты (Москва)
+        zoom: 10
+      });
+
+      // МЕТКИ
+      var places = [
+        {coords: [55.900619, 37.581505], url: 'https://ekskursii-v-shkoly-moskvy.timepad.ru/event/3505355/', title: 'ГБОУ Школа №1430'},
+        {coords: [55.987447, 37.155650], url: 'https://ekskursii-v-shkoly-moskvy.timepad.ru/event/3505566/', title: 'ГБОУ Школа №1151'}
+      ];
+
+      places.forEach(function (place) {
+        var placemark = new ymaps.Placemark(place.coords, {
+          hintContent: place.title
+        });
+
+        placemark.events.add('click', function () {
+          window.open(place.url, '_blank');
+        });
+
+        myMap.geoObjects.add(placemark);
+      });
+    });
+  </script>
+</body>
+</html>
